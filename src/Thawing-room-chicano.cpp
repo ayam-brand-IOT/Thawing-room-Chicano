@@ -1824,6 +1824,12 @@ void aknowledgementRoutine(){
 
   publishAdcDiagnostics();  // cuentas crudas del ADC: diagnóstico de la cadena 4-20 mA
 
+  // Señal WiFi tal como la ve el equipo. Número suelto (no JSON) para que ECAVA lo
+  // grafique directo y se pueda comparar entre los 9 cuartos.
+  const int rssi = WiFi.RSSI();
+  mqtt.publishData(RSSI_TOPIC, rssi);
+  LOG_D(TAG_WIFI, "RSSI %d dBm, canal %d, AP %s", rssi, WiFi.channel(), WiFi.BSSIDstr().c_str());
+
   // Remaining mins usando epoch: sin overflow, correcto cruzando días/medianoche
   DateTime current_date = controller.getDateTime();
   const long remaining_mins = controller.getRemainingMinutesToStage2(current_date);

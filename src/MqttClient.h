@@ -106,6 +106,7 @@
 #define REMAINING_D_START       "REMAINING_DELAY_START"
 #define MAINTENANCE_STATE       "maintenance_state"   // 1/0: estado vigente del bloqueo
 #define FAN_OVERRIDE_STATE      "fan_override"        // 1/0: fans prendidos a mano desde el selector del tablero
+#define RSSI_TOPIC              "rssi"                // dBm de la señal WiFi que ve el equipo (-30 excelente, < -75 mala)
 
 // ERROR MESSAGES
 #define ON_CONNECTION_ERR_TXT "Error on connection"

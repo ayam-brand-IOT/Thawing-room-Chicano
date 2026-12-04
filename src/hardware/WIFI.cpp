@@ -696,6 +696,15 @@ bool WIFI::connectToWiFi(){
   }
 
   WiFi.mode(WIFI_STA);
+  // Sin ahorro de energía del radio. Por defecto el ESP32 duerme el radio entre beacons
+  // (modem sleep) y solo despierta en cada DTIM a recoger paquetes: el equipo responde
+  // con cientos de ms de retraso y pierde paquetes. Aquí no hay batería que cuidar.
+  WiFi.setSleep(false);
+  // Con varios puntos de acceso transmitiendo el mismo SSID, el default (WIFI_FAST_SCAN)
+  // se queda con el PRIMERO que encuentra aunque haya otro más fuerte. Escanear todos los
+  // canales y ordenar por señal. Son estáticos de WiFiSTA: también aplican en reconnect().
+  WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
+  WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
   WiFi.begin(ssid, password);
   uint32_t notConnectedCounter = 0;
   // Contador de reinicios por WiFi fallido persistido en NVS vía Preferences
@@ -818,6 +827,7 @@ bool WIFI::isConnected(){
 }
 
 void WIFI::reconnect(){
+  WiFi.setSleep(false);   // ver connectToWiFi(): sin modem sleep también tras reconectar
   WiFi.begin(ssid, password);
   uint8_t timeout = 0;
   vTaskDelay(2000 / portTICK_PERIOD_MS);
